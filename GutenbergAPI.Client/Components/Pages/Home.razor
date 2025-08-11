@@ -1,0 +1,46 @@
+﻿@page "/"
+
+@using YourApp.Entities
+@using YourApp.Services
+@inject GutendexService GetGutendexService
+@rendermode InteractiveServer
+
+@if (!string.IsNullOrEmpty(Error))
+{
+    <h1 class="text-danger">@Error</h1>
+}
+else if (books is not null)
+{
+    <ul>
+        @foreach (var book in books)
+        {
+            <li>
+                <h3>@book.Title</h3>
+                <p><b>Author:</b> @book.Authors?.FirstOrDefault()?.Name</p>
+                <p><b>Languages:</b> @string.Join(", ", book.Languages ?? new List<string>())</p>
+                <a href="/read/@book.Id">Read</a>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    private List<GutendexBook>? books;
+    private string? Error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            books = await GetGutendexService.AllBookAsync();
+            if (books is null || books.Count == 0)
+            {
+                Error = "No books available.";
+            }
+        }
+        catch (Exception ex)
+        {
+            Error = $"Error loading books: {ex.Message}";
+        }
+    }
+}

@@ -1,0 +1,58 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35818.85
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GutenbergAPI.Domain", "GutenbergAPI.Domain\GutenbergAPI.Domain.csproj", "{3495E5E9-A3D9-4A54-A541-291384CE665A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GutenbergAPI.Infrastructure", "GutenbergAPI.Infrastructure\GutenbergAPI.Infrastructure.csproj", "{D74699F0-BEBB-43BF-8979-CBE6E901FDFA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GutenbergAPI.Application", "GutenbergAPI.Application\GutenbergAPI.Application.csproj", "{84343702-00E7-47E4-BC3E-C2F0B4C97353}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GutenbergAPI.Client", "GutenbergAPI.Client\GutenbergAPI.Client.csproj", "{27F4D4E8-D365-46EF-AE78-6780D08D1739}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GutenbergAPI.Api", "GutenbergAPI.Api\GutenbergAPI.Api.csproj", "{8F6B6801-4B24-470A-A275-FD48E19ABCE6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3495E5E9-A3D9-4A54-A541-291384CE665A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3495E5E9-A3D9-4A54-A541-291384CE665A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3495E5E9-A3D9-4A54-A541-291384CE665A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3495E5E9-A3D9-4A54-A541-291384CE665A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D74699F0-BEBB-43BF-8979-CBE6E901FDFA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D74699F0-BEBB-43BF-8979-CBE6E901FDFA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D74699F0-BEBB-43BF-8979-CBE6E901FDFA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D74699F0-BEBB-43BF-8979-CBE6E901FDFA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{84343702-00E7-47E4-BC3E-C2F0B4C97353}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{84343702-00E7-47E4-BC3E-C2F0B4C97353}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{84343702-00E7-47E4-BC3E-C2F0B4C97353}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{84343702-00E7-47E4-BC3E-C2F0B4C97353}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27F4D4E8-D365-46EF-AE78-6780D08D1739}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27F4D4E8-D365-46EF-AE78-6780D08D1739}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27F4D4E8-D365-46EF-AE78-6780D08D1739}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27F4D4E8-D365-46EF-AE78-6780D08D1739}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8F6B6801-4B24-470A-A275-FD48E19ABCE6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F6B6801-4B24-470A-A275-FD48E19ABCE6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F6B6801-4B24-470A-A275-FD48E19ABCE6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F6B6801-4B24-470A-A275-FD48E19ABCE6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3495E5E9-A3D9-4A54-A541-291384CE665A} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{D74699F0-BEBB-43BF-8979-CBE6E901FDFA} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{84343702-00E7-47E4-BC3E-C2F0B4C97353} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{27F4D4E8-D365-46EF-AE78-6780D08D1739} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{8F6B6801-4B24-470A-A275-FD48E19ABCE6} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D36A69FE-67AA-4635-8B63-5785DC329156}
+	EndGlobalSection
+EndGlobal
