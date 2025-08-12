@@ -1,11 +1,12 @@
 ﻿
 
+using GutenbergAPI.Domain.Entities;
+using GutenbergAPI.Domain.Model;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using YourApp.Entities;
 
 
 
@@ -17,6 +18,6 @@ namespace GutenbergAPI.Infrastructure.Data
         {
 
         }
-       public DbSet<GutendexBook> GetGutendexBooks { get; set; }
+       public DbSet<StoredBook> StoredBooks { get; set; }
     }
 }

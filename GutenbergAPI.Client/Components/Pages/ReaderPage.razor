@@ -1,6 +1,15 @@
 ﻿@page "/read/{BookId:int}"
 @using System.Net
+@using GutenbergAPI.Application.Interface
+@using GutenbergAPI.Domain.Entities
+@using GutenbergAPI.Domain.Model
+@using GutenbergAPI.Infrastructure.Data
+
+@using YourApp.Services
 @inject HttpClient Http
+@inject IGutendexService gutendexService
+@inject GutendexApiService GetGutendexService
+@inject ApplicationDbContext context
 
 <h3>@Title</h3>
 
@@ -18,17 +27,18 @@ else
 }
 
 @code {
-    [Parameter] public int BookId { get; set; }
-    string Title;
-    string StoryText;
-    string ErrorMessage;
+    [Parameter]
+    public int BookId { get; set; }
+    string? Title;
+    string? StoryText;
+    string? ErrorMessage;
 
     protected override async Task OnInitializedAsync()
     {
         try
         {
             // Get book info
-            var book = await Http.GetFromJsonAsync<BookResponse>($"https://gutendex.com/books/{BookId}");
+            var book = await GetGutendexService.GetBookAsync(BookId);
             Title = book?.Title ?? "Unknown";
 
             // Get first plain text link
@@ -41,51 +51,28 @@ else
                 return;
             }
 
-            // Download story text (with redirect handling)
-            StoryText = await DownloadBookTextAsync(textUrl);
+            StoryText = await gutendexService.DownloadBookTextAsync(textUrl);
+            var bookcontent = new StoredBook
+                {
+                    BookId = BookId,
+                    Title = Title,
+                    Content = StoryText
+
+                };
+            Console.WriteLine($"Content length: {StoryText?.Length ?? 0} chars");
+            await context.StoredBooks.AddAsync(bookcontent);
+            await context.SaveChangesAsync();
+
         }
         catch (Exception ex)
         {
-            ErrorMessage = $"Error loading book: {ex.Message}";
+            // Log full error (including inner exceptions)
+            ErrorMessage = $"Error: {ex.Message} {ex.InnerException?.Message}";
+            Console.WriteLine($"DB Error: {ex}");
         }
     }
 
-    private async Task<string> DownloadBookTextAsync(string url)
-    {
-        var handler = new HttpClientHandler
-            {
-                AllowAutoRedirect = false,
-                AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate
-            };
 
-        using var http = new HttpClient(handler);
 
-        while (true)
-        {
-            if (url.StartsWith("http://"))
-                url = "https://" + url.Substring(7);
 
-            var response = await http.GetAsync(url);
-
-            // Follow redirects manually
-            if ((int)response.StatusCode == 302 || (int)response.StatusCode == 301)
-            {
-                url = response.Headers.Location?.ToString();
-                if (string.IsNullOrEmpty(url))
-                    throw new Exception("Redirect location missing");
-                if (!url.StartsWith("http"))
-                    url = "https://" + url;
-                continue;
-            }
-
-            response.EnsureSuccessStatusCode();
-            return await response.Content.ReadAsStringAsync();
-        }
-    }
-
-    public class BookResponse
-    {
-        public string Title { get; set; }
-        public Dictionary<string, string> Formats { get; set; }
-    }
 }

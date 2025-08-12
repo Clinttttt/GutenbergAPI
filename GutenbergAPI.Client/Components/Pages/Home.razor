@@ -1,8 +1,9 @@
 ﻿@page "/"
 
-@using YourApp.Entities
+
+@using GutenbergAPI.Domain.Model
 @using YourApp.Services
-@inject GutendexService GetGutendexService
+@inject GutendexApiService GetGutendexService
 @rendermode InteractiveServer
 
 @if (!string.IsNullOrEmpty(Error))

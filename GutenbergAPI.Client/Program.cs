@@ -7,9 +7,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 
 builder.Services.AddInfrastructure(builder.Configuration);
-builder.Services.AddHttpClient<GutendexService>();
+builder.Services.AddHttpClient<GutendexApiService>();
 
-// Register HttpClient that can follow redirects
+
 builder.Services.AddHttpClient("WithRedirects")
     .ConfigurePrimaryHttpMessageHandler(() =>
     {
@@ -23,7 +23,7 @@ builder.Services.AddHttpClient("WithRedirects")
 
 
 
-// Add services to the container.
+
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 

@@ -1,5 +1,6 @@
-﻿using GutenbergAPI.Infrastructure.Data;
-
+﻿using GutenbergAPI.Application.Interface;
+using GutenbergAPI.Infrastructure.Data;
+using GutenbergAPI.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,8 +19,10 @@ namespace GutenbergAPI.Infrastructure
 
             services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
-          
+
+            services.AddScoped<IGutendexService, GutendexService>();
             return services;
+
         }
     }
 }

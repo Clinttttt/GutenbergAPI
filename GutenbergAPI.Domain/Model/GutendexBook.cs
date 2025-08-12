@@ -1,7 +1,6 @@
 ﻿using System.Text.Json.Serialization;
-using YourApp.Entities;
 
-namespace YourApp.Entities
+namespace GutenbergAPI.Domain.Model
 {
     public class GutendexBook
     {
@@ -13,6 +12,7 @@ namespace YourApp.Entities
 
         [JsonPropertyName("languages")]
         public List<string>? Languages { get; set; }
+       
         public Dictionary<string, string>? Formats { get; set; }
     }
 
@@ -21,23 +21,12 @@ namespace YourApp.Entities
         [JsonPropertyName("name")]
         public string? Name { get; set; }
 
-        [JsonPropertyName("birth_year")]
-        public int? BirthYear { get; set; }
-
-        [JsonPropertyName("death_year")]
-        public int? DeathYear { get; set; }
+        
     }
 
-    public class GutendexBookResponse
-    {
-        [JsonPropertyName("results")]
-        public List<GutendexBook>? Results { get; set; }
-    }
+  
 }
 
-public class GutendexBookResponse
-{
-    public List<GutendexBook>? Results { get; set; }
-}
+
 
 
